@@ -2,6 +2,7 @@ package com.skyd.compone.component.menu
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Done
+import androidx.compose.material3.CheckableDropdownMenuItem
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
@@ -55,7 +56,7 @@ fun <T> CheckableListMenu(
     ) {
         DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
             values.forEachIndexed { index, v ->
-                DropdownMenuItem(
+                CheckableDropdownMenuItem(
                     checked = current == v,
                     onCheckedChange = {
                         onChecked(v)

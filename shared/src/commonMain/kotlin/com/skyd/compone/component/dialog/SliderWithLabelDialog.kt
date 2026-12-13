@@ -7,13 +7,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -26,33 +23,29 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun SliderWithLabelDialog(
     onDismissRequest: () -> Unit,
-    initValue: Float,
+    state: SliderState,
     defaultValue: () -> Float,
-    valueRange: ClosedFloatingPointRange<Float>,
     icon: ImageVector,
     title: String,
     label: @Composable (Float) -> String,
     onConfirm: (Float) -> Unit,
 ) {
-    var value by rememberSaveable { mutableFloatStateOf(initValue) }
-
     SliderDialog(
         onDismissRequest = onDismissRequest,
-        value = value,
-        onValueChange = { value = it },
-        valueRange = valueRange,
+        state = state,
+        onValueChange = { state.value = it },
         valueLabel = {
             Box(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     modifier = Modifier
                         .align(Alignment.Center)
                         .animateContentSize(),
-                    text = label(value),
+                    text = label(state.value),
                     style = MaterialTheme.typography.titleMedium,
                 )
                 ComponeIconButton(
                     modifier = Modifier.align(Alignment.CenterEnd),
-                    onClick = { value = defaultValue() },
+                    onClick = { state.value = defaultValue() },
                     imageVector = Icons.Outlined.Restore,
                     contentDescription = stringResource(Res.string.reset),
                 )
@@ -61,7 +54,7 @@ fun SliderWithLabelDialog(
         icon = { Icon(imageVector = icon, contentDescription = null) },
         title = { Text(text = title) },
         confirmButton = {
-            TextButton(onClick = { onConfirm(value) }) {
+            TextButton(onClick = { onConfirm(state.value) }) {
                 Text(text = stringResource(Res.string.ok))
             }
         }

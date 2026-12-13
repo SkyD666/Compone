@@ -1,7 +1,3 @@
-@file:Suppress("UnstableApiUsage")
-
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.library)
@@ -15,13 +11,11 @@ kotlin {
         namespace = "com.skyd.compone"
         minSdk = 24
         compileSdk {
-            version = release(37) { minorApiLevel = 0 }
+            version = release(37) { minorApiLevel = 2 }
         }
         buildToolsVersion = "37.0.0"
         androidResources.enable = true
-        compilerOptions {
-            jvmTarget = JvmTarget.JVM_21
-        }
+        withHostTest {}
     }
 
     jvm()
@@ -52,10 +46,6 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
-
-        jvmMain.dependencies {
-            implementation(libs.compose.desktop)
-        }
     }
 
     compilerOptions {
@@ -79,7 +69,7 @@ mavenPublishing {
     publishToMavenCentral(automaticRelease = true)
     signAllPublications()
 
-    coordinates("io.github.skyd666", "compone", "1.0-beta26")
+    coordinates("io.github.skyd666", "compone", "1.0-beta27")
 
     pom {
         name = "Compone"

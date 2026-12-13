@@ -1,6 +1,7 @@
 package com.skyd.compone.component.menu
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
@@ -70,6 +71,7 @@ fun DropdownMenuDeleteItem(
         leadingIconColor = MaterialTheme.colorScheme.error,
         trailingIconColor = MaterialTheme.colorScheme.error,
     ),
+    horizontalArrangement: Arrangement.Horizontal = MenuDefaults.DropdownMenuItemHorizontalArrangement,
     contentPadding: PaddingValues = MenuDefaults.DropdownMenuItemContentPadding,
     interactionSource: MutableInteractionSource? = null,
 ) {
@@ -79,9 +81,10 @@ fun DropdownMenuDeleteItem(
         shape = shape,
         modifier = modifier,
         leadingIcon = leadingIcon,
-        trailingIcon = trailingIcon,
+        trailingContent = trailingIcon,
         enabled = enabled,
         colors = colors,
+        horizontalArrangement = horizontalArrangement,
         contentPadding = contentPadding,
         interactionSource = interactionSource,
     )

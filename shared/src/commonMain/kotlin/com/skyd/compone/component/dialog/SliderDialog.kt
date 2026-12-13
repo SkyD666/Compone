@@ -1,6 +1,5 @@
 package com.skyd.compone.component.dialog
 
-import androidx.annotation.IntRange
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -8,6 +7,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,10 +16,8 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun SliderDialog(
     onDismissRequest: () -> Unit,
-    value: Float,
+    state: SliderState,
     onValueChange: (Float) -> Unit,
-    valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
-    @IntRange(from = 0) steps: Int = 0,
     valueLabel: @Composable (() -> Unit)? = null,
     icon: @Composable (() -> Unit)? = {
         Icon(
@@ -42,10 +40,8 @@ fun SliderDialog(
                     Spacer(modifier = Modifier.height(12.dp))
                 }
                 Slider(
-                    value = value,
-                    onValueChange = onValueChange,
-                    valueRange = valueRange,
-                    steps = steps,
+                    state = state,
+                    onValueChange = onValueChange
                 )
             }
         },
