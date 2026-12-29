@@ -69,7 +69,7 @@ mavenPublishing {
     publishToMavenCentral(automaticRelease = true)
     signAllPublications()
 
-    coordinates("io.github.skyd666", "compone", "1.0-beta27")
+    coordinates("io.github.skyd666", "compone", "1.0-beta28")
 
     pom {
         name = "Compone"

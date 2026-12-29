@@ -41,13 +41,10 @@ fun SearchBarInputField(
             .height(72.dp),
         value = query,
         onValueChange = onQueryChange,
-        colors = TextFieldDefaults.colors(
-            focusedIndicatorColor = Color.Transparent,
-            unfocusedIndicatorColor = Color.Transparent,
-            errorIndicatorColor = Color.Transparent,
-            disabledIndicatorColor = Color.Transparent,
+        colors = TextFieldDefaults.tonalColors().copy(
             focusedContainerColor = Color.Transparent,
             unfocusedContainerColor = Color.Transparent,
+            disabledContainerColor = Color.Transparent,
         ),
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
