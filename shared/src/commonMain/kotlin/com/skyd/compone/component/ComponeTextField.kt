@@ -164,9 +164,9 @@ fun ComponeTextField(
                 onPaste = {
                     if (!readOnly) {
                         scope.launch {
-                            state.setTextAndPlaceCursorAtEnd(
-                                clipboard.getText()?.toString().orEmpty()
-                            )
+                            clipboard.getText()?.toString()?.let {
+                                state.setTextAndPlaceCursorAtEnd(it)
+                            }
                         }
                     }
                 },
@@ -324,8 +324,10 @@ fun ComponeTextField(
                 onTogglePassword = { showPassword = !showPassword },
                 onClear = { newOnValueChange("") },
                 onPaste = {
-                    scope.launch {
-                        newOnValueChange(clipboard.getText()?.toString().orEmpty())
+                    if (!readOnly) {
+                        scope.launch {
+                            clipboard.getText()?.toString()?.let(newOnValueChange)
+                        }
                     }
                 },
             )
