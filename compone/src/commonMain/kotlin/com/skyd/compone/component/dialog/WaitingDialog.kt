@@ -8,13 +8,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.HourglassEmpty
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.WavyProgressIndicatorDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -69,14 +70,30 @@ fun WaitingDialog(
                     .padding(10.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
+                val targetProgress = if (totalValue <= 0) {
+                    0f
+                } else {
+                    (currentValue.toFloat() / totalValue).coerceIn(0f, 1f)
+                }
                 val animatedProgress by animateFloatAsState(
-                    targetValue = currentValue.toFloat() / totalValue,
-                    animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
-                    label = "waitingDialogAnimatedProgress"
+                    targetValue = targetProgress,
+                    animationSpec = WavyProgressIndicatorDefaults.ProgressAnimationSpec,
+                    label = "waitingDialogAnimatedProgress",
                 )
+                val inProgress = totalValue > 0 && currentValue < totalValue
                 LinearWavyProgressIndicator(
                     progress = { animatedProgress },
                     modifier = Modifier.semantics(mergeDescendants = true) {},
+                    amplitude = if (inProgress) {
+                        WavyProgressIndicatorDefaults.indicatorAmplitude
+                    } else {
+                        { 0f }
+                    },
+                    waveSpeed = if (inProgress) {
+                        WavyProgressIndicatorDefaults.LinearDeterminateWavelength
+                    } else {
+                        0.dp
+                    },
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
@@ -125,7 +142,11 @@ fun WaitingDialog(
         confirmButton = {},
         dismissButton = onCancel?.let { cancel ->
             {
-                TextButton(onClick = cancel, enabled = cancelEnabled) {
+                TextButton(
+                    onClick = cancel,
+                    shapes = ButtonDefaults.shapes(),
+                    enabled = cancelEnabled,
+                ) {
                     Text(stringResource(Res.string.cancel))
                 }
             }

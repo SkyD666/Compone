@@ -8,12 +8,15 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.FloatingActionButtonElevation
+import androidx.compose.material3.LargeExtendedFloatingActionButton
 import androidx.compose.material3.LargeFloatingActionButton
+import androidx.compose.material3.MediumExtendedFloatingActionButton
+import androidx.compose.material3.MediumFloatingActionButton
 import androidx.compose.material3.PlainTooltip
+import androidx.compose.material3.SmallExtendedFloatingActionButton
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberTooltipState
@@ -26,7 +29,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 enum class ComponeFloatingActionButtonStyle {
-    Normal, Extended, Large, Small
+    Normal, Medium, Extended, Large, Small
+}
+
+enum class ComponeExtendedFloatingActionButtonSize {
+    Small, Medium, Large
 }
 
 @Composable
@@ -60,7 +67,15 @@ fun ComponeFloatingActionButton(
                 content = { Row { content() } },
             )
 
-            ComponeFloatingActionButtonStyle.Extended -> ExtendedFloatingActionButton(
+            ComponeFloatingActionButtonStyle.Medium -> MediumFloatingActionButton(
+                modifier = newModifier,
+                onClick = onClick,
+                elevation = elevation,
+                interactionSource = interactionSource,
+                content = { Row { content() } },
+            )
+
+            ComponeFloatingActionButtonStyle.Extended -> SmallExtendedFloatingActionButton(
                 modifier = newModifier,
                 onClick = onClick,
                 elevation = elevation,
@@ -110,29 +125,53 @@ fun ComponeExtendedFloatingActionButton(
     icon: @Composable () -> Unit,
     onClick: () -> Unit,
     expanded: Boolean = true,
+    size: ComponeExtendedFloatingActionButtonSize = ComponeExtendedFloatingActionButtonSize.Small,
     onSizeWithSinglePaddingChanged: ((width: Dp, height: Dp) -> Unit)? = null,
     elevation: FloatingActionButtonElevation = FloatingActionButtonDefaults.elevation(),
     contentDescription: String? = null,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
     val density = LocalDensity.current
-    val floatingActionButton: @Composable (modifier: Modifier) -> Unit = { modifier ->
-        ExtendedFloatingActionButton(
-            text = text,
-            icon = icon,
-            modifier = modifier.onSizeChanged {
-                with(density) {
-                    onSizeWithSinglePaddingChanged?.invoke(
-                        it.width.toDp() + 16.dp,
-                        it.height.toDp() + 16.dp,
-                    )
-                }
-            },
-            onClick = onClick,
-            expanded = expanded,
-            elevation = elevation,
-            interactionSource = interactionSource,
-        )
+    val floatingActionButton: @Composable (modifier: Modifier) -> Unit = { fabModifier ->
+        val sizedModifier = fabModifier.onSizeChanged {
+            with(density) {
+                onSizeWithSinglePaddingChanged?.invoke(
+                    it.width.toDp() + 16.dp,
+                    it.height.toDp() + 16.dp,
+                )
+            }
+        }
+        when (size) {
+            ComponeExtendedFloatingActionButtonSize.Small -> SmallExtendedFloatingActionButton(
+                text = text,
+                icon = icon,
+                modifier = sizedModifier,
+                onClick = onClick,
+                expanded = expanded,
+                elevation = elevation,
+                interactionSource = interactionSource,
+            )
+
+            ComponeExtendedFloatingActionButtonSize.Medium -> MediumExtendedFloatingActionButton(
+                text = text,
+                icon = icon,
+                modifier = sizedModifier,
+                onClick = onClick,
+                expanded = expanded,
+                elevation = elevation,
+                interactionSource = interactionSource,
+            )
+
+            ComponeExtendedFloatingActionButtonSize.Large -> LargeExtendedFloatingActionButton(
+                text = text,
+                icon = icon,
+                modifier = sizedModifier,
+                onClick = onClick,
+                expanded = expanded,
+                elevation = elevation,
+                interactionSource = interactionSource,
+            )
+        }
     }
 
     if (contentDescription.isNullOrEmpty()) {
@@ -158,6 +197,7 @@ fun BottomHideExtendedFloatingActionButton(
     icon: @Composable () -> Unit,
     onClick: () -> Unit,
     expanded: Boolean = true,
+    size: ComponeExtendedFloatingActionButtonSize = ComponeExtendedFloatingActionButtonSize.Small,
     elevation: FloatingActionButtonElevation = FloatingActionButtonDefaults.elevation(),
     contentDescription: String? = null,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
@@ -174,6 +214,7 @@ fun BottomHideExtendedFloatingActionButton(
             icon = icon,
             onClick = onClick,
             expanded = expanded,
+            size = size,
             elevation = elevation,
             contentDescription = contentDescription,
             interactionSource = interactionSource,

@@ -67,7 +67,7 @@ compose.resources {
 }
 
 group = "io.github.skyd666"
-version = "1.0-beta30"
+version = "1.0-beta31"
 
 mavenPublishing {
     publishToMavenCentral(automaticRelease = true)

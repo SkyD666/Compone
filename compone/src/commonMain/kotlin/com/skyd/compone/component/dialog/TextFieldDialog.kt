@@ -2,6 +2,7 @@ package com.skyd.compone.component.dialog
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -131,7 +132,8 @@ fun TextFieldDialog(
                 onClick = {
                     focusManager.clearFocus()
                     onConfirm(value)
-                }
+                },
+                shapes = ButtonDefaults.shapes(),
             ) {
                 Text(
                     text = confirmText,
@@ -144,7 +146,10 @@ fun TextFieldDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            TextButton(
+                onClick = onDismissRequest,
+                shapes = ButtonDefaults.shapes(),
+            ) {
                 Text(text = dismissText)
             }
         },

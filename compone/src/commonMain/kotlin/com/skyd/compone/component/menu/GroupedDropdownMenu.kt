@@ -2,6 +2,8 @@ package com.skyd.compone.component.menu
 
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material3.DropdownMenuGroup
@@ -77,6 +79,7 @@ fun GroupedDropdownMenu(
     DropdownMenuPopup(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
+        modifier = Modifier.verticalScroll(rememberScrollState()),
     ) {
         val visibleGroups = filterVisibleMenuGroups(groups())
         if (visibleGroups.isEmpty()) {

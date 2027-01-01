@@ -8,8 +8,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconButtonShapes
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.IconToggleButtonColors
+import androidx.compose.material3.IconToggleButtonShapes
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.PlainTooltip
@@ -38,6 +40,7 @@ fun ComponeIconButton(
     contentDescription: String? = null,
     rotate: Float = 0f,
     enabled: Boolean = true,
+    shapes: IconButtonShapes = IconButtonDefaults.shapes(),
     colors: IconButtonColors? = null,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
@@ -54,6 +57,7 @@ fun ComponeIconButton(
             ComponeIconButtonStyle.Normal -> IconButton(
                 modifier = it,
                 onClick = onClick,
+                shapes = shapes,
                 enabled = enabled,
                 colors = colors ?: IconButtonDefaults.iconButtonColors(),
                 interactionSource = interactionSource,
@@ -63,6 +67,7 @@ fun ComponeIconButton(
             ComponeIconButtonStyle.Filled -> FilledIconButton(
                 modifier = it,
                 onClick = onClick,
+                shapes = shapes,
                 enabled = enabled,
                 colors = colors ?: IconButtonDefaults.filledIconButtonColors(),
                 interactionSource = interactionSource,
@@ -72,6 +77,7 @@ fun ComponeIconButton(
             ComponeIconButtonStyle.FilledTonal -> FilledTonalIconButton(
                 modifier = it,
                 onClick = onClick,
+                shapes = shapes,
                 enabled = enabled,
                 colors = colors ?: IconButtonDefaults.filledTonalIconButtonColors(),
                 interactionSource = interactionSource,
@@ -81,6 +87,7 @@ fun ComponeIconButton(
             ComponeIconButtonStyle.Outlined -> OutlinedIconButton(
                 modifier = it,
                 onClick = onClick,
+                shapes = shapes,
                 enabled = enabled,
                 colors = colors ?: IconButtonDefaults.outlinedIconButtonColors(),
                 interactionSource = interactionSource,
@@ -117,6 +124,7 @@ fun ComponeIconButton(
     contentDescription: String? = null,
     rotate: Float = 0f,
     enabled: Boolean = true,
+    shapes: IconButtonShapes = IconButtonDefaults.shapes(),
     colors: IconButtonColors? = null,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
@@ -129,6 +137,7 @@ fun ComponeIconButton(
         rotate = rotate,
         tint = tint,
         enabled = enabled,
+        shapes = shapes,
         colors = colors,
         interactionSource = interactionSource,
     )
@@ -144,6 +153,7 @@ fun ComponeIconToggleButton(
     contentDescription: String? = null,
     rotate: Float = 0f,
     enabled: Boolean = true,
+    shapes: IconToggleButtonShapes = IconButtonDefaults.toggleableShapes(),
     colors: IconToggleButtonColors = IconButtonDefaults.iconToggleButtonColors(),
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
@@ -151,6 +161,7 @@ fun ComponeIconToggleButton(
         IconToggleButton(
             checked = checked,
             onCheckedChange = onCheckedChange,
+            shapes = shapes,
             modifier = it,
             enabled = enabled,
             colors = colors,

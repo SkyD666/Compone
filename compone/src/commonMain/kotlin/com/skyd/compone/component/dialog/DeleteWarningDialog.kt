@@ -2,6 +2,7 @@ package com.skyd.compone.component.dialog
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -32,11 +33,23 @@ fun DeleteWarningDialog(
             { Text(text = text) }
         },
         confirmButton = {
-            TextButton(onClick = {
-                onConfirm()
-                onDismiss()
-            }) { Text(confirmText) }
+            TextButton(
+                onClick = {
+                    onConfirm()
+                    onDismiss()
+                },
+                shapes = ButtonDefaults.shapes(),
+            ) {
+                Text(confirmText)
+            }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(dismissText) } },
+        dismissButton = {
+            TextButton(
+                onClick = onDismiss,
+                shapes = ButtonDefaults.shapes(),
+            ) {
+                Text(dismissText)
+            }
+        },
     )
 }

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Restore
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SliderState
@@ -113,6 +114,7 @@ fun SliderWithLabelDialog(
             }
             TextButton(
                 onClick = { onConfirm(state.value) },
+                shapes = ButtonDefaults.shapes(),
                 enabled = confirmEnabled,
             ) {
                 Text(text = confirmText)
@@ -120,7 +122,10 @@ fun SliderWithLabelDialog(
         },
         dismissButton = if (showDismissButton) {
             {
-                TextButton(onClick = onDismissRequest) {
+                TextButton(
+                    onClick = onDismissRequest,
+                    shapes = ButtonDefaults.shapes(),
+                ) {
                     Text(text = dismissText)
                 }
             }
