@@ -63,13 +63,15 @@ kotlin {
 
 compose.resources {
     publicResClass = true
+    packageOfResClass = "com.skyd.compone.generated.resources"
 }
+
+group = "io.github.skyd666"
+version = "1.0-beta30"
 
 mavenPublishing {
     publishToMavenCentral(automaticRelease = true)
     signAllPublications()
-
-    coordinates("io.github.skyd666", "compone", "1.0-beta30")
 
     pom {
         name = "Compone"

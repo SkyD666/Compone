@@ -15,8 +15,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import compone.shared.generated.resources.Res
-import compone.shared.generated.resources.delete
+import com.skyd.compone.generated.resources.Res
+import com.skyd.compone.generated.resources.delete
 import org.jetbrains.compose.resources.stringResource
 
 data class DropdownMenuAction(

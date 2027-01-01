@@ -22,10 +22,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.skyd.compone.component.ComponeIconButton
 import com.skyd.compone.ext.thenIf
-import compone.shared.generated.resources.Res
-import compone.shared.generated.resources.cancel
-import compone.shared.generated.resources.ok
-import compone.shared.generated.resources.reset
+import com.skyd.compone.generated.resources.Res
+import com.skyd.compone.generated.resources.cancel
+import com.skyd.compone.generated.resources.ok
+import com.skyd.compone.generated.resources.reset
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

@@ -14,9 +14,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.skyd.compone.component.ClipboardTextField
 import com.skyd.compone.component.ComponeTextFieldStyle
 import com.skyd.compone.component.DefaultTrailingIcon
-import compone.shared.generated.resources.Res
-import compone.shared.generated.resources.cancel
-import compone.shared.generated.resources.ok
+import com.skyd.compone.generated.resources.Res
+import com.skyd.compone.generated.resources.cancel
+import com.skyd.compone.generated.resources.ok
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

@@ -18,8 +18,8 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.skyd.compone.component.navigation.LocalNavBackStack
-import compone.shared.generated.resources.Res
-import compone.shared.generated.resources.back
+import com.skyd.compone.generated.resources.Res
+import com.skyd.compone.generated.resources.back
 import org.jetbrains.compose.resources.stringResource
 
 enum class ComponeTopBarStyle {

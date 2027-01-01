@@ -47,11 +47,11 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import com.skyd.compone.ext.getText
 import com.skyd.compone.ext.thenIf
-import compone.shared.generated.resources.Res
-import compone.shared.generated.resources.clear_input_text
-import compone.shared.generated.resources.password_visibility_off
-import compone.shared.generated.resources.password_visibility_on
-import compone.shared.generated.resources.paste
+import com.skyd.compone.generated.resources.Res
+import com.skyd.compone.generated.resources.clear_input_text
+import com.skyd.compone.generated.resources.password_visibility_off
+import com.skyd.compone.generated.resources.password_visibility_on
+import com.skyd.compone.generated.resources.paste
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 

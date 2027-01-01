@@ -23,10 +23,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import compone.shared.generated.resources.Res
-import compone.shared.generated.resources.cancel
-import compone.shared.generated.resources.waiting
-import compone.shared.generated.resources.warning
+import com.skyd.compone.generated.resources.Res
+import com.skyd.compone.generated.resources.cancel
+import com.skyd.compone.generated.resources.waiting
+import com.skyd.compone.generated.resources.warning
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

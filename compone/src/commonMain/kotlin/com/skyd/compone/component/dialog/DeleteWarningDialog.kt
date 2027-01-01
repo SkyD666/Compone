@@ -6,10 +6,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import compone.shared.generated.resources.Res
-import compone.shared.generated.resources.cancel
-import compone.shared.generated.resources.delete
-import compone.shared.generated.resources.warning
+import com.skyd.compone.generated.resources.Res
+import com.skyd.compone.generated.resources.cancel
+import com.skyd.compone.generated.resources.delete
+import com.skyd.compone.generated.resources.warning
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

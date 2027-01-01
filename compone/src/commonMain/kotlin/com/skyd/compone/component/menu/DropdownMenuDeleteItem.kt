@@ -14,8 +14,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
-import compone.shared.generated.resources.Res
-import compone.shared.generated.resources.delete
+import com.skyd.compone.generated.resources.Res
+import com.skyd.compone.generated.resources.delete
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
